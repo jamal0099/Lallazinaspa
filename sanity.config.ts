@@ -31,7 +31,7 @@ export default defineConfig({
     presentationTool({
       title: "Live preview",
       resolve: { locations, mainDocuments },
-      previewUrl: { previewMode: { enable: "/api/draft-mode/enable" } },
+      previewUrl: { previewMode: { enable: "/api/draft-mode/enable/" } },
     }),
     ...(process.env.NODE_ENV === "development" ? [visionTool({ defaultApiVersion: apiVersion })] : []),
   ],

@@ -1,0 +1,86 @@
+# Putting the site online (Vercel)
+
+## 1. Put the code on the main branch
+
+Vercel publishes the `main` branch. Merge the work branch into it on GitHub first.
+
+## 2. Create the Vercel project
+
+1. Sign up at [vercel.com](https://vercel.com) with the GitHub account that owns the repository.
+2. **Add New > Project**, choose `Lallazinaspa`, and keep every suggested setting.
+
+Vercel's free Hobby plan is for personal, non-commercial use only. A business site needs **Pro** ([current prices](https://vercel.com/pricing)).
+
+## 3. Add the settings
+
+**Settings > Environment Variables**. Mark the three secrets as **Sensitive**.
+
+| Name | Value | Secret | Environments |
+|---|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://lallazinaspa.ae` | no | all |
+| `SITE_INDEXABLE` | `false` until launch, then `true` | no | **Production only** |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | from [CMS setup](04-cms-setup.md), after the import | no | all |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` | no | all |
+| `SANITY_API_READ_TOKEN` | from CMS setup | **yes** | all |
+| `SANITY_REVALIDATE_SECRET` | from CMS setup | **yes** | Production |
+| `RESEND_API_KEY` | from step 4 | **yes** | Production |
+| `CONTACT_FROM_EMAIL` | e.g. `website@lallazinaspa.ae` | no | Production |
+
+Changes take effect at the next deployment: **Deployments > ⋯ > Redeploy**.
+
+## 4. Contact form email (Resend)
+
+1. Sign up at [resend.com](https://resend.com). The free plan is ample for a contact form.
+2. **Domains > Add domain**: `lallazinaspa.ae`. Add the DNS records it shows at the company where the domain is managed.
+3. **API keys > Create**, with permission **Sending access** only.
+4. Add both values in Vercel and deploy again. The form then appears on the contact page.
+
+Messages go to the email address in **Contact and settings** in the CMS. Send yourself a test, and look in the spam folder too.
+
+The form refuses automatic messages with a hidden trap field, a minimum time, a limit on links, and a limit per visitor. If spam gets through later, add a rate-limit rule for `/contact/` in Vercel's Firewall.
+
+## 5. Test on the Vercel address
+
+Before touching the domain, open the `.vercel.app` address on a phone and check:
+
+- [ ] every page in the menu and footer
+- [ ] a WhatsApp button opens the right chat with the right text
+- [ ] the Call button dials the right number
+- [ ] the contact form arrives
+- [ ] prices, opening hours and address
+- [ ] the three checks at the end of [CMS setup](04-cms-setup.md#7-check-it)
+
+## 6. Launch day
+
+Do this at a quiet hour. Each step can be undone.
+
+1. **Back up WordPress**: a full copy of files and database, kept outside the hosting. See [backups](07-backup-and-recovery.md#the-old-wordpress-site).
+2. In Vercel, **Settings > Domains**, add `lallazinaspa.ae` and `www.lallazinaspa.ae`. Let `www` redirect to the address without it, which is how the site works today.
+3. Write down the current DNS records. Then change **only** the records that Vercel names, normally the `A` record of the domain and the `CNAME` of `www`. **Leave `MX` and `TXT` records alone**, or email may stop.
+4. Set `SITE_INDEXABLE` to `true` and redeploy.
+5. Point the Sanity webhook at `https://lallazinaspa.ae/api/revalidate/`.
+6. Check that `https://lallazinaspa.ae/robots.txt` says `Allow: /`.
+7. In [Google Search Console](https://search.google.com/search-console), submit `https://lallazinaspa.ae/sitemap.xml`.
+8. Open a few old addresses, such as `/appointment/` and `/privacy-policy-2/`. They lead to the new pages.
+
+**To undo:** put the old DNS records back. Keep the WordPress hosting running for at least a month.
+
+In the following weeks, look at **Pages** in Search Console. Removed demo and shop pages appear as "Not found (410)". That is intended.
+
+## Analytics
+
+Google Tag Manager and Google Analytics use the IDs of the old site, which can be changed in the CMS under **Contact and settings**. They load only when `SITE_INDEXABLE` is `true`. The site reports three events you can mark as conversions:
+
+| Event | When |
+|---|---|
+| `whatsapp_click` | a WhatsApp button is pressed |
+| `phone_click` | a phone number is pressed |
+| `contact_form_sent` | the contact form is sent |
+
+With a Meta Pixel ID, these also go to Meta: the first two as `Contact`, the form as `Lead`.
+
+## If something goes wrong
+
+- **A new version broke something:** in Vercel, **Deployments**, find the last good one, **⋯ > Promote to Production**. It is back in seconds.
+- **A build fails:** the live site keeps running on the previous version.
+- **Published changes do not appear:** look at the webhook's attempts in Sanity. 401 means the two secrets differ; 503 means the secret is missing in Vercel.

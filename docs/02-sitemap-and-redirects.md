@@ -50,7 +50,7 @@ Demo and shop pages (cart, checkout, wishlist, account, nine products, test, sam
 
 Old addresses keep their closing slash, so existing links need no extra hop.
 
-Image addresses under `/wp-content/uploads/` are handled in Stage 7, once the new image addresses exist.
+Old WordPress files and addresses (`/wp-content/`, `/wp-admin/` and the like) also return 410. The photographs have new addresses, and Google finds them through the pages. The rules are in `src/config/redirects.ts`, and every address of the old site was tested against them.
 
 ## Architecture
 
@@ -62,11 +62,11 @@ Visitor → Vercel → Next.js pages (prebuilt) ←─────────�
 ```
 
 - **Pages are prebuilt** and refreshed when an editor publishes. Fast for visitors, and the site stays up if the CMS is down.
-- **One data layer.** Components ask `src/lib/data.ts` for content and never know where it lives. Today it reads the files in `src/content`. In Stage 5 it reads Sanity, with no change to the design code.
+- **One data layer.** Components ask `src/lib/data.ts` for content and never know where it lives. It reads Sanity once the project ID is set, and the files in `src/content` until then.
 - **No database, no booking engine.**
 - **Secrets stay on the server.** The only Sanity token is a read-only one for previews.
 
-### CMS content types planned for Stage 5
+### CMS content types
 
 | In the dashboard | Holds |
 |---|---|
@@ -76,8 +76,9 @@ Visitor → Vercel → Next.js pages (prebuilt) ←─────────�
 | Package | contents, price, earlier price, note, featured, order |
 | Course of sessions | sessions, minutes, price |
 | Offer | text, photo, start and end date, so offers disappear by themselves |
+| Scrub or clay | name, origin, description, photo |
 | Gallery, Review, Question, Article | as named |
-| Page | About, Privacy policy |
+| Page | title, introduction, text and search fields of About, Privacy policy and the other fixed pages |
 | Site settings | phones, WhatsApp, address, hours, social, menu, tracking IDs, default SEO |
 
 Draft, publish, unpublish, version history, image upload and live preview come with Sanity.

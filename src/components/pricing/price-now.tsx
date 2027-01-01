@@ -6,7 +6,7 @@ export function PriceNow({ price, priceBefore, className }: { price: number; pri
   return (
     <p className={cn("text-item tabular-nums", className)}>
       {priceBefore && (
-        <s className="mr-3 text-lg opacity-75">
+        <s className="mr-3 text-lg">
           <span className="sr-only">Usually </span>
           {formatPrice(priceBefore)}
         </s>

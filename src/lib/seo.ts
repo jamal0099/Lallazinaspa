@@ -16,7 +16,9 @@ type PageSeo = {
 /** Title, description, canonical address and sharing card of one page. */
 export async function pageMetadata({ path, seo, title, description, image, publishedOn }: PageSeo): Promise<Metadata> {
   const settings = await getSettings();
-  const finalTitle = seo?.title || `${title} | ${settings.legalName}`;
+  const withName = `${title} | ${settings.legalName}`;
+  // Google cuts off long titles, so a long article title goes without the name of the spa.
+  const finalTitle = seo?.title || (withName.length > 65 ? title : withName);
   const finalDescription = seo?.description || description || settings.seo.description || undefined;
   const photo = seo?.image ?? image ?? settings.seo.image;
   const shared = { title: finalTitle, description: finalDescription, url: path, siteName: settings.legalName, locale: "en_AE" };
