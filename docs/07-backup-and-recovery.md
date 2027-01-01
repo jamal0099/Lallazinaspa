@@ -6,7 +6,7 @@ There are three things to keep safe.
 |---|---|---|
 | Code and design | GitHub | every version, permanently |
 | Content and photos | Sanity | history for a limited time, **plus the backup below** |
-| Settings and secrets | Vercel | by hand, in a password manager |
+| Settings and secrets | the host (Netlify or Vercel) | by hand, in a password manager |
 
 ## Back up the content
 
@@ -46,8 +46,8 @@ To bring back only what was deleted and leave everything else as it is, use `--m
 
 ## Bring the site back
 
-- **After a bad deployment:** Vercel > Deployments > last good one > **Promote to Production**.
-- **If Vercel is lost:** create a new project from the GitHub repository and add the settings again. See [deployment](05-deployment.md).
+- **After a bad deployment:** in the list of deployments at the host, publish the last good one again.
+- **If the host is lost:** create a new project from the GitHub repository and add the settings again. See [deployment](05-deployment.md).
 - **If Sanity is unreachable:** the site keeps showing the pages it already has. Only editing stops.
 
 ## If a secret leaks
@@ -55,13 +55,13 @@ To bring back only what was deleted and leave everything else as it is, use `--m
 Replace it straight away. Deleting the message that contained it is not enough.
 
 1. Sanity token: **API > Tokens**, delete it, create a new one.
-2. Webhook secret: change it in the webhook and in Vercel.
+2. Webhook secret: change it in the webhook and at the host.
 3. Resend key: **API keys**, delete it, create a new one.
-4. Put the new values in Vercel and redeploy.
+4. Put the new values in at the host and redeploy.
 
 ## Accounts
 
-The domain, GitHub, Vercel, Sanity, Resend and Google accounts should belong to the spa, with two-step verification and at least two people who can log in.
+The domain, GitHub, hosting, Sanity, Resend and Google accounts should belong to the spa, with two-step verification and at least two people who can log in.
 
 ## The old WordPress site
 

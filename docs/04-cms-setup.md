@@ -23,14 +23,14 @@ A public dataset means that *published* content can be read by anyone, which is 
 
 In the project: **API > Tokens > Add API token**. Name it `Website preview` and choose the role **Viewer**. Copy the token straight away, because Sanity shows it once.
 
-This is a password. Put it only in Vercel or in `.env.local`. Never in an email, a chat or the code.
+This is a password. Put it only in the settings of the host or in `.env.local`. Never in an email, a chat or the code.
 
 ## 3. Allow the website to open the dashboard
 
 **API > CORS origins > Add CORS origin**. Add each address below and tick **Allow credentials** for each:
 
 - `http://localhost:3000`
-- the test address from Vercel, such as `https://lallazinaspa.vercel.app`
+- the temporary address of the host, such as `https://lallazinaspa.netlify.app`
 - `https://lallazinaspa.ae`
 
 ## 4. Bring in the existing content
@@ -47,7 +47,7 @@ npm run cms:import
 
 It is safe to run again: entries that already exist are skipped, so edits are never overwritten.
 
-**Import before you add the Project ID to Vercel.** With the ID set and no content in Sanity, the site cannot be built.
+**Import before you add the Project ID to the host.** With the ID set and no content in Sanity, the site cannot be built.
 
 Four packages arrive as unpublished drafts (Lalla Baya, Salma, Mariam, Mammouna) because the old site contradicts itself about them. Publish them once the prices are confirmed, or delete them.
 
@@ -58,7 +58,7 @@ Four packages arrive as unpublished drafts (Lalla Baya, Salma, Mariam, Mammouna)
 | Field | Value |
 |---|---|
 | Name | Update the website |
-| URL | `https://lallazinaspa.ae/api/revalidate/` **with the slash at the end**. Before launch, use the Vercel address |
+| URL | `https://lallazinaspa.ae/api/revalidate/` **with the slash at the end**. Before launch, use the temporary address |
 | Dataset | production |
 | Trigger on | Create, Update, Delete |
 | Filter, Projection | leave empty |
@@ -69,9 +69,9 @@ Leave "Trigger webhook when drafts are modified" off.
 
 Without the webhook the site still updates, but only within an hour or so.
 
-## 6. Add the values to Vercel
+## 6. Add the values to the host
 
-See [deployment](05-deployment.md#3-add-the-settings). Then deploy again.
+See [deployment](05-deployment.md#the-settings). Then deploy again.
 
 ## 7. Check it
 
