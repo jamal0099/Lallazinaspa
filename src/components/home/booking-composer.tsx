@@ -12,8 +12,16 @@ const TIMES = ["Morning", "Afternoon", "Evening"];
 export type BookingGroup = { label: string; items: string[] };
 
 /** Writes the WhatsApp message for the guest. Nothing is stored or sent here. */
-export function BookingComposer({ groups, whatsapp }: { groups: BookingGroup[]; whatsapp: string }) {
-  const [treatment, setTreatment] = useState(groups[0]?.items[0] ?? "");
+export function BookingComposer({
+  groups,
+  whatsapp,
+  initial,
+}: {
+  groups: BookingGroup[];
+  whatsapp: string;
+  initial?: string;
+}) {
+  const [treatment, setTreatment] = useState(initial ?? groups[0]?.items[0] ?? "");
   const [day, setDay] = useState(DAYS[1]);
   const [time, setTime] = useState(TIMES[1]);
 
@@ -43,7 +51,7 @@ export function BookingComposer({ groups, whatsapp }: { groups: BookingGroup[]; 
       <Choice legend="Time" name="booking-time" options={TIMES} value={time} onChange={setTime} />
 
       <p className="mt-8 border-l border-gold pl-5 text-lead text-ivory" aria-live="polite">{message}</p>
-      <ButtonLink href={whatsappUrl(whatsapp, message)} external className="mt-8 w-full sm:w-auto">
+      <ButtonLink href={whatsappUrl(whatsapp, message)} className="mt-8 w-full sm:w-auto">
         <WhatsappIcon className="size-5" />
         Send on WhatsApp
       </ButtonLink>

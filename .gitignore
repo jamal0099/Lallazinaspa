@@ -42,3 +42,8 @@ next-env.d.ts
 
 !.env.example
 /out/
+
+# Sanity: generated import file, backups and schema extracts
+/.sanity/
+/schema.json
+/backup*.tar.gz

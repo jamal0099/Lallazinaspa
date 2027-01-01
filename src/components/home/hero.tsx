@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Shell } from "@/components/brand/shell";
 import { WhatsappIcon } from "@/components/brand/social-icons";
+import { Photo } from "@/components/ui/photo";
 import { ButtonLink } from "@/components/ui/button";
 import { GENERAL_ENQUIRY, whatsappUrl } from "@/lib/booking";
 import type { Homepage, SiteSettings } from "@/types/content";
@@ -13,7 +13,7 @@ export function Hero({ hero, settings }: { hero: Homepage["hero"]; settings: Sit
           <h1 className="max-w-[13ch] text-hero">{hero.heading}</h1>
           <p className="mt-6 max-w-[40ch] text-lead text-sand lg:mt-8">{hero.text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-4 lg:mt-11">
-            <ButtonLink href={whatsappUrl(settings.whatsapp, GENERAL_ENQUIRY)} external>
+            <ButtonLink href={whatsappUrl(settings.whatsapp, GENERAL_ENQUIRY)}>
               <WhatsappIcon className="size-5" />
               {hero.primaryCta}
             </ButtonLink>
@@ -26,9 +26,8 @@ export function Hero({ hero, settings }: { hero: Homepage["hero"]; settings: Sit
         <div className="relative order-1 mx-auto h-[min(50svh,26rem)] w-[min(74vw,18.5rem)] pt-6 lg:order-2 lg:h-[min(calc(100svh-7.5rem),52rem)] lg:w-full lg:max-w-[33rem] lg:pt-0">
           <Shell animate className="top-[58%] left-1/2 w-[260vmax] -translate-x-1/2 -translate-y-1/2" />
           <div className="niche-in arch relative h-full overflow-hidden">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
+            <Photo
+              image={hero.image}
               fill
               preload
               fetchPriority="high"

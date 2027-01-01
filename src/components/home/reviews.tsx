@@ -39,7 +39,7 @@ export function Reviews({
       <div className="wrap py-section">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <h2 className="text-[2.125rem] leading-tight">{content.heading}</h2>
-          <ButtonLink variant="quiet" external href={settings.mapsUrl} className="text-bronze decoration-bronze">
+          <ButtonLink variant="quiet" href={settings.mapsUrl} className="text-bronze decoration-bronze">
             {content.linkLabel}
           </ButtonLink>
         </div>

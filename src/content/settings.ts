@@ -1,4 +1,5 @@
 import type { SiteSettings } from "@/types/content";
+import { images } from "./images";
 
 export const settings: SiteSettings = {
   name: "Lalla Zina",
@@ -16,21 +17,48 @@ export const settings: SiteSettings = {
   ],
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Lalla+Zina+Hammam+%26+Spa+Center+Abu+Dhabi",
-  hours: [{ days: "Monday to Sunday", opens: "10 am", closes: "10 pm" }],
+  // Left empty because the old site does not give exact coordinates.
+  location: null,
+  hours: [
+    {
+      days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      opens: "10:00",
+      closes: "22:00",
+    },
+  ],
   payment: "Cash, Visa and Mastercard",
   vatNote: "Prices are in AED. 5% VAT is added at the spa.",
   social: {
     instagram: "https://www.instagram.com/lalla_zina__/",
     facebook: "https://www.facebook.com/Lallazinaspa",
   },
-  // Homepage anchors while only the homepage exists. Stage 4 points these at
-  // the real pages listed in docs/02-sitemap-and-redirects.md.
   navigation: [
-    { label: "Moroccan bath", href: "#moroccan-bath" },
-    { label: "Massage", href: "#massage" },
-    { label: "Facials", href: "#facials" },
-    { label: "Packages", href: "#packages" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Find us", href: "#find-us" },
+    { label: "Moroccan bath", href: "/hammam-in-abu-dhabi/" },
+    { label: "Massage", href: "/massage-in-abu-dhabi/" },
+    { label: "Facials", href: "/facial-in-abu-dhabi/" },
+    { label: "Packages", href: "/lalla-zina-packages/" },
+    { label: "Gallery", href: "/gallery/" },
+    { label: "Find us", href: "/contact/" },
   ],
+  footerNavigation: [
+    { label: "About us", href: "/about/" },
+    { label: "Offers", href: "/offers/" },
+    { label: "Full price list", href: "/pricing/" },
+    { label: "Scrubs and clays", href: "/hammam-scrubs/" },
+    { label: "Questions", href: "/faq/" },
+    { label: "Journal", href: "/blog/" },
+    { label: "Privacy policy", href: "/privacy-policy/" },
+  ],
+  tracking: {
+    googleTagManager: "GTM-TDPP3KTS",
+    googleAnalytics: "GT-K5Q7WMKT",
+    metaPixel: null,
+  },
+  seo: {
+    title: "Lalla Zina | Ladies’ Spa in Corniche, Abu Dhabi",
+    description:
+      "Ladies-only Moroccan bath, massage and facials on the Abu Dhabi Corniche. Open daily 10 am to 10 pm. Book on WhatsApp.",
+    image: images["share-lounge"],
+    hideFromSearch: null,
+  },
 };

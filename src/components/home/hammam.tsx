@@ -1,15 +1,17 @@
-import Image from "next/image";
 import { TileFrieze } from "@/components/brand/tile-frieze";
-import { TreatmentPrice } from "@/components/treatments/treatment-price";
-import { treatmentMessage, whatsappUrl } from "@/lib/booking";
-import type { Homepage, SiteSettings, Treatment } from "@/types/content";
+import { MoreLink } from "@/components/ui/more-link";
+import { TreatmentRows } from "@/components/treatments/treatment-rows";
+import { Photo } from "@/components/ui/photo";
+import type { Category, Homepage, SiteSettings, Treatment } from "@/types/content";
 
 export function Hammam({
   content,
+  category,
   treatments,
   settings,
 }: {
   content: Homepage["hammam"];
+  category?: Category;
   treatments: Treatment[];
   settings: SiteSettings;
 }) {
@@ -18,9 +20,8 @@ export function Hammam({
       <TileFrieze className="text-champagne/45" />
       <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="relative h-[115vw] max-h-[42rem] lg:h-auto lg:max-h-none">
-          <Image
-            src={content.image.src}
-            alt={content.image.alt}
+          <Photo
+            image={content.image}
             fill
             sizes="(min-width: 1024px) 42vw, 100vw"
             className="object-cover object-[50%_40%]"
@@ -44,26 +45,9 @@ export function Hammam({
             ))}
           </ol>
 
-          <ul className="mt-16 border-t border-champagne/30">
-            {treatments.map((t) => (
-              <li key={t.slug} className="border-b border-champagne/30">
-                <a
-                  href={whatsappUrl(settings.whatsapp, treatmentMessage(t.name))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5"
-                >
-                  <span className="font-display text-item transition-colors group-hover:text-gold">{t.name}</span>
-                  <TreatmentPrice options={t.options} />
-                  <span className="col-span-2 max-w-[46ch] text-sand sm:col-span-1">{t.summary}</span>
-                  <span className="text-champagne sm:self-end sm:text-right underline decoration-1 underline-offset-4 group-hover:text-gold">
-                    Book<span className="sr-only"> {t.name} on WhatsApp</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <TreatmentRows treatments={treatments} whatsapp={settings.whatsapp} tone="dark" className="mt-16" />
           <p className="mt-5 text-[0.9375rem] text-champagne">{settings.vatNote}</p>
+          <MoreLink category={category} className="mt-8 text-ivory" />
         </div>
       </div>
     </section>

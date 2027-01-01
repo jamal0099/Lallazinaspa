@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
+import { formatDays, formatHours } from "@/lib/format";
 import type { Homepage, SiteSettings } from "@/types/content";
 
 export function FindUs({ content, settings }: { content: Homepage["location"]; settings: SiteSettings }) {
@@ -13,7 +14,7 @@ export function FindUs({ content, settings }: { content: Homepage["location"]; s
               <span key={line} className="block">{line}</span>
             ))}
           </address>
-          <ButtonLink variant="outline" external href={settings.mapsUrl} className="mt-9">
+          <ButtonLink variant="outline" href={settings.mapsUrl} className="mt-9">
             Open in Google Maps
           </ButtonLink>
         </div>
@@ -21,10 +22,10 @@ export function FindUs({ content, settings }: { content: Homepage["location"]; s
           <div className="py-6">
             <dt className="text-ink-soft">Opening hours</dt>
             {settings.hours.map((h) => (
-              <dd key={h.days} className="mt-1 font-display text-item">
-                {h.days}
+              <dd key={h.days.join()} className="mt-1 font-display text-item">
+                {formatDays(h.days)}
                 <br />
-                {h.opens} to {h.closes}
+                {formatHours(h)}
               </dd>
             ))}
           </div>

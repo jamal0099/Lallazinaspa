@@ -1,12 +1,15 @@
-import type { Homepage, SiteSettings, Treatment } from "@/types/content";
+import { MoreLink } from "@/components/ui/more-link";
+import type { Category, Homepage, SiteSettings, Treatment } from "@/types/content";
 import { MassageMenu } from "./massage-menu";
 
 export function Massage({
   content,
+  category,
   treatments,
   settings,
 }: {
   content: Homepage["massage"];
+  category?: Category;
   treatments: Treatment[];
   settings: SiteSettings;
 }) {
@@ -18,6 +21,7 @@ export function Massage({
       </div>
       <MassageMenu treatments={treatments} whatsapp={settings.whatsapp} />
       <p className="mt-5 text-[0.9375rem] text-ink-soft">{settings.vatNote}</p>
+      <MoreLink category={category} className="mt-6 text-bronze decoration-bronze" />
     </section>
   );
 }

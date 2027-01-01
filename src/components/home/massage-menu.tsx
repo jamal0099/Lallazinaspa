@@ -1,10 +1,12 @@
 "use client";
 
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+import { BookLink } from "@/components/treatments/treatment-rows";
 import { TreatmentPrice } from "@/components/treatments/treatment-price";
-import { treatmentMessage, whatsappUrl } from "@/lib/booking";
+import { Photo } from "@/components/ui/photo";
+import { pathTo } from "@/config/routes";
 import type { Treatment } from "@/types/content";
 
 /**
@@ -21,31 +23,17 @@ export function MassageMenu({ treatments, whatsapp }: { treatments: Treatment[];
       <ul className="border-t border-stone">
         {treatments.map((t, i) => (
           <li key={t.slug} className="border-b border-stone" onMouseEnter={() => setActive(i)}>
-            <a
-              href={whatsappUrl(whatsapp, treatmentMessage(t.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              onFocus={() => setActive(i)}
-              className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-5 py-5 lg:grid-cols-1"
-            >
+            <div onFocus={() => setActive(i)} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-5 py-5 lg:grid-cols-1">
               {t.image && (
-                <Image
-                  src={t.image.src}
-                  alt=""
-                  width={176}
-                  height={208}
-                  className="aspect-[5/6] w-full object-cover lg:hidden"
-                />
+                <Photo image={t.image} alt="" sizes="88px" className="aspect-[5/6] w-full object-cover lg:hidden" />
               )}
-              <span className="grid content-start gap-x-5 gap-y-1 sm:grid-cols-[1fr_auto]">
-                <span className="font-display text-item transition-colors group-hover:text-bronze">{t.name}</span>
+              <div className="grid content-start gap-x-5 gap-y-1 sm:grid-cols-[1fr_auto]">
+                <Link href={pathTo(t.slug)} className="font-display text-item transition-colors hover:text-bronze">{t.name}</Link>
                 <TreatmentPrice options={t.options} className="items-start pt-0 sm:items-end sm:pt-1" />
-                <span className="max-w-[50ch] text-ink-soft">{t.summary}</span>
-                <span className="text-bronze underline decoration-1 underline-offset-4 sm:self-end sm:text-right">
-                  Book<span className="sr-only"> {t.name} on WhatsApp</span>
-                </span>
-              </span>
-            </a>
+                <p className="max-w-[50ch] text-ink-soft">{t.summary}</p>
+                <BookLink name={t.name} whatsapp={whatsapp} className="text-bronze hover:text-ink sm:self-end sm:justify-self-end" />
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -63,7 +51,7 @@ export function MassageMenu({ treatments, whatsapp }: { treatments: Treatment[];
                   exit={{ opacity: 0 }}
                   transition={{ duration: reduceMotion ? 0 : 0.45 }}
                 >
-                  <Image src={image.src} alt={image.alt} fill sizes="36vw" className="object-cover" />
+                  <Photo image={image} fill sizes="36vw" className="object-cover" />
                 </m.div>
               )}
             </AnimatePresence>

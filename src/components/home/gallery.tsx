@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
+import { ButtonLink } from "@/components/ui/button";
 import { ScrollButtons } from "@/components/ui/scroll-buttons";
 import type { Homepage } from "@/types/content";
 
@@ -21,17 +22,17 @@ export function Gallery({ gallery }: { gallery: Homepage["gallery"] }) {
       >
         {gallery.images.map((image) => (
           <li key={image.src} className="h-[25rem] shrink-0 snap-start lg:h-[35rem]" style={{ aspectRatio: `${Math.min(1.5, image.width / image.height)}` }}>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
+            <Photo
+              image={image}
               sizes="(min-width: 1024px) 50vw, 90vw"
               className="h-full w-full object-cover"
             />
           </li>
         ))}
       </ul>
+      <div className="wrap mt-8">
+        <ButtonLink href="/gallery/" variant="quiet" className="text-bronze decoration-bronze">See all photos</ButtonLink>
+      </div>
     </section>
   );
 }

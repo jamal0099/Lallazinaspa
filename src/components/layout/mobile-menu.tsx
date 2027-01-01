@@ -4,8 +4,9 @@ import { Menu, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { WhatsappIcon } from "@/components/brand/social-icons";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, SmartLink } from "@/components/ui/button";
 import { GENERAL_ENQUIRY, whatsappUrl } from "@/lib/booking";
+import { formatDays, formatHours } from "@/lib/format";
 import type { SiteSettings } from "@/types/content";
 
 export function MobileMenu({ settings }: { settings: SiteSettings }) {
@@ -32,19 +33,26 @@ export function MobileMenu({ settings }: { settings: SiteSettings }) {
             <ul>
               {settings.navigation.map((item) => (
                 <li key={item.href} className="border-b border-champagne/25">
-                  <a href={item.href} onClick={close} className="block py-3.5 font-display text-[2rem] leading-tight">
+                  <SmartLink href={item.href} onClick={close} className="block py-3 font-display text-[1.875rem] leading-tight">
                     {item.label}
-                  </a>
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 text-sand">
+              {settings.footerNavigation.map((item) => (
+                <li key={item.href}>
+                  <SmartLink href={item.href} onClick={close} className="flex min-h-11 items-center">{item.label}</SmartLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <ButtonLink href={whatsappUrl(settings.whatsapp, GENERAL_ENQUIRY)} external onClick={close}>
+          <ButtonLink href={whatsappUrl(settings.whatsapp, GENERAL_ENQUIRY)} onClick={close}>
             <WhatsappIcon className="size-5" />
             Book on WhatsApp
           </ButtonLink>
           <p className="mt-5 text-center text-champagne">
-            {settings.hours[0].days}, {settings.hours[0].opens} to {settings.hours[0].closes}
+            {formatDays(settings.hours[0].days)}, {formatHours(settings.hours[0])}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

@@ -6,10 +6,12 @@ export function Booking({
   content,
   groups,
   settings,
+  initial,
 }: {
   content: Homepage["booking"];
   groups: BookingGroup[];
   settings: SiteSettings;
+  initial?: string;
 }) {
   const phone = settings.phones[0];
   return (
@@ -26,7 +28,7 @@ export function Booking({
             </a>
           </p>
         </div>
-        <BookingComposer groups={groups} whatsapp={settings.whatsapp} />
+        <BookingComposer groups={groups} whatsapp={settings.whatsapp} initial={initial} />
       </div>
     </section>
   );

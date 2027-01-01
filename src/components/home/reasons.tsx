@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import type { Homepage } from "@/types/content";
 
 export function Reasons({ reasons }: { reasons: Homepage["reasons"] }) {
@@ -15,11 +15,8 @@ export function Reasons({ reasons }: { reasons: Homepage["reasons"] }) {
           ))}
         </dl>
       </div>
-      <Image
-        src={reasons.image.src}
-        alt={reasons.image.alt}
-        width={reasons.image.width}
-        height={reasons.image.height}
+      <Photo
+        image={reasons.image}
         sizes="(min-width: 1024px) 36vw, 90vw"
         className="aspect-[4/5] w-full object-cover"
       />
