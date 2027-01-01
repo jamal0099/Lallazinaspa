@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Lalla Zina design tokens. The reasoning is in docs/03-design-system.md.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-umber: #140e06; /* alternate rib of the shell, on black only */
+  --color-gold: #f0bf4c; /* brand accent: primary action, nothing else big */
+  --color-gold-soft: #f7d27a; /* hover of gold */
+  --color-champagne: #cbb17a; /* lines, logo and quiet text on black */
+  --color-bronze: #7a5c1e; /* gold that is readable as text on ivory */
+  --color-ivory: #faf6ec;
+  --color-sand: #ece1cb;
+  --color-stone: #d6c7a8; /* hairlines on ivory and sand */
+  --color-ink: #1c160c;
+  --color-ink-soft: #5b5140;
+
+  --font-display: var(--font-bellefair), "Times New Roman", serif;
+  --font-sans: var(--font-albert), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Times New Roman", serif;
+
+  --text-hero: clamp(2.625rem, 1.5rem + 4.3vw, 5.5rem);
+  --text-hero--line-height: 0.98;
+  --text-title: clamp(2.375rem, 1.7rem + 2.6vw, 4.25rem);
+  --text-title--line-height: 1.02;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-item: clamp(1.5rem, 1.35rem + 0.5vw, 1.875rem);
+  --text-item--line-height: 1.15;
+
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9.5rem);
+  --spacing-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  /* Distance from the screen edge to the content column, at any width. */
+  --spacing-edge: max(
+    var(--spacing-gutter),
+    calc((100vw - 86rem) / 2 + var(--spacing-gutter))
+  );
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 4px;
+  }
+  .on-black :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-black);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* The pointed arch of the niche in the Lalla Zina lounge (see ArchDefs). */
+@utility arch {
+  clip-path: url(#lz-arch);
+}
+
+/* Sideways scrollers: native scrolling, no scrollbar chrome. */
+@utility scroller {
+  position: relative; /* contains the absolutely placed sr-only labels */
+  padding-inline: var(--spacing-edge);
+  scroll-padding-inline: var(--spacing-edge);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The one orchestrated moment: on load, light travels round the shell. */
+@keyframes rib-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Moves but never fades: a hidden hero photo would delay the page's LCP. */
+@keyframes niche-in {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+.rib {
+  animation: rib-in 900ms var(--ease-settle) both;
+}
+.niche-in {
+  animation: niche-in 1100ms var(--ease-settle) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,53 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import { Dialog } from "radix-ui";
+import { useState } from "react";
+import { WhatsappIcon } from "@/components/brand/social-icons";
+import { ButtonLink } from "@/components/ui/button";
+import { GENERAL_ENQUIRY, whatsappUrl } from "@/lib/booking";
+import type { SiteSettings } from "@/types/content";
+
+export function MobileMenu({ settings }: { settings: SiteSettings }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger aria-label="Open menu" className="-mr-3 grid size-12 place-items-center lg:hidden">
+        <Menu className="size-7" strokeWidth={1.25} />
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="on-black fixed inset-0 z-50 flex flex-col overflow-y-auto bg-black px-gutter pb-8 text-ivory"
+        >
+          <div className="flex h-18 shrink-0 items-center justify-between">
+            <Dialog.Title className="font-display text-2xl text-champagne">{settings.name}</Dialog.Title>
+            <Dialog.Close aria-label="Close menu" className="-mr-3 grid size-12 place-items-center">
+              <X className="size-7" strokeWidth={1.25} />
+            </Dialog.Close>
+          </div>
+          <nav aria-label="Main" className="my-auto py-6">
+            <ul>
+              {settings.navigation.map((item) => (
+                <li key={item.href} className="border-b border-champagne/25">
+                  <a href={item.href} onClick={close} className="block py-3.5 font-display text-[2rem] leading-tight">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ButtonLink href={whatsappUrl(settings.whatsapp, GENERAL_ENQUIRY)} external onClick={close}>
+            <WhatsappIcon className="size-5" />
+            Book on WhatsApp
+          </ButtonLink>
+          <p className="mt-5 text-center text-champagne">
+            {settings.hours[0].days}, {settings.hours[0].opens} to {settings.hours[0].closes}
+          </p>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
