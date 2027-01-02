@@ -9,3 +9,7 @@
   NEXT_PUBLIC_SITE_URL = "https://lallazinaspa.ae"
   NEXT_PUBLIC_SANITY_PROJECT_ID = "bxdhp8g8"
   NEXT_PUBLIC_SANITY_DATASET = "production"
+
+# Runs Next.js on Netlify. Named here because Netlify does not always detect it by itself.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

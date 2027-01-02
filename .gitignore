@@ -47,3 +47,6 @@ next-env.d.ts
 /.sanity/
 /schema.json
 /backup*.tar.gz
+
+# Netlify build output
+.netlify
