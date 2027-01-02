@@ -12,11 +12,12 @@ The site runs on either of these. Both update by themselves when the code on `ma
 |---|---|---|---|
 | Price a month (January 2027) | 0 | $9 | $20 |
 | Business use | allowed | allowed | allowed |
+| "Powered by Netlify" badge | **shown, and covers the WhatsApp button on phones** | can be switched off | none |
 | When the monthly allowance is used up | **the site goes offline until the next month** | can top up by itself, if you switch on auto recharge | you pay for the extra use |
 
 Vercel's free Hobby plan is for personal, non-commercial use only.
 
-Suggested: start on Netlify Free to test, and move to Personal with auto recharge at launch, so that a busy month cannot take the site offline. Current prices: [Netlify](https://www.netlify.com/pricing/), [Vercel](https://vercel.com/pricing).
+Suggested: start on Netlify Free to test, and move to Personal with auto recharge at launch, so that a busy month cannot take the site offline. Then switch the badge off under **Project configuration > General > Powered by Netlify badge**. Accounts created since 30 October 2026 cannot do that on the free plan. Current prices: [Netlify](https://www.netlify.com/pricing/), [Vercel](https://vercel.com/pricing).
 
 ## 3. Create the project
 
@@ -76,14 +77,15 @@ Before touching the domain, open the `.netlify.app` or `.vercel.app` address on 
 
 Do this at a quiet hour. Each step can be undone.
 
-1. **Back up WordPress**: a full copy of files and database, kept outside the hosting. See [backups](07-backup-and-recovery.md#the-old-wordpress-site).
-2. In the domain settings of the host, add `lallazinaspa.ae` and `www.lallazinaspa.ae`. Let `www` redirect to the address without it, which is how the site works today.
-3. Write down the current DNS records. Then change **only** the records that the host names, normally the `A` record of the domain and the `CNAME` of `www`. **Leave `MX` and `TXT` records alone**, or email may stop.
-4. Set `SITE_INDEXABLE` to `true` and redeploy.
-5. Point the Sanity webhook at `https://lallazinaspa.ae/api/revalidate/`.
-6. Check that `https://lallazinaspa.ae/robots.txt` says `Allow: /`.
-7. In [Google Search Console](https://search.google.com/search-console), submit `https://lallazinaspa.ae/sitemap.xml`.
-8. Open a few old addresses, such as `/appointment/` and `/privacy-policy-2/`. They lead to the new pages.
+1. **On Netlify**, move to the Personal plan, turn on auto recharge, and switch the badge off.
+2. **Back up WordPress**: a full copy of files and database, kept outside the hosting. See [backups](07-backup-and-recovery.md#the-old-wordpress-site).
+3. In the domain settings of the host, add `lallazinaspa.ae` and `www.lallazinaspa.ae`. Let `www` redirect to the address without it, which is how the site works today.
+4. Write down the current DNS records. Then change **only** the records that the host names, normally the `A` record of the domain and the `CNAME` of `www`. **Leave `MX` and `TXT` records alone**, or email may stop.
+5. Set `SITE_INDEXABLE` to `true` and redeploy.
+6. Point the Sanity webhook at `https://lallazinaspa.ae/api/revalidate/`.
+7. Check that `https://lallazinaspa.ae/robots.txt` says `Allow: /`.
+8. In [Google Search Console](https://search.google.com/search-console), submit `https://lallazinaspa.ae/sitemap.xml`.
+9. Open a few old addresses, such as `/appointment/` and `/privacy-policy-2/`. They lead to the new pages.
 
 **To undo:** put the old DNS records back. Keep the WordPress hosting running for at least a month.
 
