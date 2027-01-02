@@ -15,13 +15,15 @@ Until it is done, the site works and shows the content stored in `src/content`.
 | | Free | Growth |
 |---|---|---|
 | Who can edit | every editor is a full **Administrator**, or can only look (Viewer) | adds the **Editor** role: changes content, not the project |
-| Dataset | public | public or private |
+| Dataset | public | public or private. **Keep it public:** the site reads published content without a password |
 
 A public dataset means that *published* content can be read by anyone, which is already true of a website. Drafts stay hidden, and nobody can change anything without logging in. Free is enough while one or two trusted people edit.
 
 ## 2. Create the read token
 
 In the project: **API > Tokens > Add API token**. Name it `Website preview` and choose the role **Viewer**. Copy the token straight away, because Sanity shows it once.
+
+It is used only for previews of drafts. If it is wrong or deleted, the site keeps working and only the preview stops.
 
 This is a password. Put it only in the settings of the host or in `.env.local`. Never in an email, a chat or the code.
 
