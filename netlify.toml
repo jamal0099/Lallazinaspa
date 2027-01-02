@@ -1,0 +1,11 @@
+# Settings for hosting on Netlify. See docs/05-deployment.md.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Public values only. Secrets go into Netlify > Project configuration > Environment variables.
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_SITE_URL = "https://lallazinaspa.ae"
+  NEXT_PUBLIC_SANITY_PROJECT_ID = "bxdhp8g8"
+  NEXT_PUBLIC_SANITY_DATASET = "production"
